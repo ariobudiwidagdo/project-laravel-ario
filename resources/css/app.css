@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: 'Instrument Sans', Inter, system-ui, sans-serif;
+        @apply bg-cream-50 text-ink-800 antialiased relative overflow-x-hidden;
+        background-image: theme('backgroundImage.nusalocal-soft');
+        background-attachment: fixed;
+        background-size: cover;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+        @apply font-bold tracking-tight text-ink-900;
+        letter-spacing: -0.02em;
+    }
+
+    .font-serif-display {
+        font-family: 'Fraunces', 'Playfair Display', serif;
+        letter-spacing: -0.015em;
+    }
+
+    ::selection {
+        @apply bg-brand-500/25 text-brand-900;
+    }
+
+    *:focus-visible {
+        outline: none;
+        @apply ring-2 ring-brand-500 ring-offset-2 ring-offset-cream-50 rounded-xl;
+    }
+}
+
+@layer components {
+    /* ==== BUTTONS ==== */
+    .btn-primary {
+        @apply relative inline-flex items-center justify-center gap-2.5 px-6 py-3 text-sm font-bold text-white bg-nusalocal-gradient rounded-2xl overflow-hidden shadow-nusalocal-card hover:shadow-nusalocal-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 before:absolute before:inset-0 before:bg-white/10 before:translate-x-[-120%] before:skew-x-[-12deg] hover:before:animate-shine;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-ink-800 bg-white border border-ink-200 rounded-2xl hover:border-brand-300 hover:text-brand-700 hover:bg-brand-50/50 hover:-translate-y-0.5 shadow-sm hover:shadow-nusalocal-card transition-all duration-300;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-100/80 hover:text-brand-700 rounded-xl transition;
+    }
+
+    .btn-gold {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-gold-900 bg-gradient-to-br from-gold-300 via-gold-400 to-gold-500 rounded-2xl shadow-nusalocal-gold hover:shadow-xl hover:-translate-y-0.5 transition-all;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-gradient-to-br from-rose-500 to-red-600 rounded-2xl shadow-lg shadow-rose-500/30 hover:-translate-y-0.5 hover:shadow-xl transition-all;
+    }
+
+    .btn-sm { @apply px-4 py-2 text-xs rounded-xl; }
+    .btn-lg { @apply px-8 py-4 text-base rounded-2xl; }
+
+    /* ==== INPUTS ==== */
+    .input-base {
+        @apply block w-full rounded-2xl border-0 bg-white text-ink-900 shadow-sm ring-1 ring-inset ring-ink-200/80 placeholder:text-ink-400 focus:ring-2 focus:ring-inset focus:ring-brand-500 sm:text-sm sm:leading-6 transition py-3.5 px-4 font-medium;
+    }
+
+    .label-base {
+        @apply block text-sm font-bold text-ink-800 mb-2 tracking-tight;
+    }
+
+    .hint-text {
+        @apply mt-2 text-xs font-medium text-ink-500;
+    }
+
+    .error-text {
+        @apply mt-1.5 text-xs font-bold text-rose-600;
+    }
+
+    /* ==== BADGES ==== */
+    .badge {
+        @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase;
+    }
+
+    .badge-brand { @apply badge bg-brand-100 text-brand-700 ring-1 ring-brand-200/70; }
+    .badge-gold  { @apply badge bg-gold-100 text-gold-800 ring-1 ring-gold-200/80; }
+    .badge-jade  { @apply badge bg-jade-500/10 text-jade-600 ring-1 ring-jade-500/20; }
+    .badge-ink   { @apply badge bg-ink-100 text-ink-700 ring-1 ring-ink-200/70; }
+
+    /* ==== CARDS ==== */
+    .card {
+        @apply bg-white/80 backdrop-blur-xl rounded-[28px] ring-1 ring-ink-200/60 shadow-sm hover:shadow-nusalocal-card transition-all;
+        transition-duration: 400ms;
+    }
+
+    .card-hover {
+        @apply card hover:-translate-y-1.5 hover:ring-brand-200;
+        transition-duration: 400ms;
+    }
+
+    .glass {
+        @apply bg-white/55 backdrop-blur-2xl ring-1 ring-white/60;
+    }
+
+    .bento-card {
+        @apply card-hover p-6 relative overflow-hidden flex flex-col;
+    }
+
+    /* ==== SECTION ==== */
+    .section-padding { @apply py-16 sm:py-20 lg:py-28; }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 ring-1 ring-brand-200 text-brand-700 text-xs font-bold tracking-wider uppercase shadow-sm;
+    }
+
+    .heading-display {
+        @apply font-serif-display font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[0.95];
+    }
+
+    .gradient-text {
+        @apply bg-clip-text text-transparent bg-nusalocal-gradient;
+    }
+
+    /* ==== NAVBAR ==== */
+    .nav-blur {
+        @apply backdrop-blur-2xl bg-cream-50/70 ring-1 ring-ink-200/40;
+    }
+
+    /* ==== PROSE CONTENT ==== */
+    .prose-content {
+        @apply prose prose-slate max-w-none;
+    }
+    .prose-content :is(h1,h2,h3,h4,h5,h6) { font-family: 'Fraunces', serif; font-weight: 900; color: #0f172a; letter-spacing: -0.015em; }
+    .prose-content h2 { font-size: 1.875rem; line-height: 2.25rem; }
+    .prose-content h3 { font-size: 1.5rem; line-height: 2rem; }
+    .prose-content p { color: #334155; line-height: 1.75; font-weight: 500; font-size: 1rem; }
+    .prose-content a { color: #7c3aed; font-weight: 600; text-decoration: none; }
+    .prose-content a:hover { text-decoration: underline; }
+    .prose-content strong { color: #0f172a; font-weight: 900; }
+    .prose-content ul li { color: #334155; font-size: 1rem; }
+    .prose-content blockquote {
+        border-left-width: 4px; border-left-color: #7c3aed;
+        color: #4c1d95; background-color: rgba(124,58,237,0.08);
+        padding-top: 0.75rem; padding-right: 1rem;
+        font-family: 'Fraunces', serif; font-style: italic;
+        border-top-right-radius: 1rem; border-bottom-right-radius: 1rem;
+    }
+
+    /* ==== LINE CLAMP UTIL (non-plugin fallback) ==== */
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .line-clamp-4 {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .line-clamp-5 {
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+@layer utilities {
+    .text-balance { text-wrap: balance; }
+    .bg-nusalocal-gradient {
+        background-image: theme('backgroundImage.nusalocal-gradient');
+    }
+    .bg-mesh-brand {
+        background-image:
+            radial-gradient(at 20% 10%, rgba(139,92,246,0.35) 0, transparent 45%),
+            radial-gradient(at 80% 0%, rgba(14,165,233,0.3) 0, transparent 45%),
+            radial-gradient(at 70% 85%, rgba(245,158,11,0.3) 0, transparent 45%);
+    }
+    .mask-fade-b {
+        -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    }
+    [x-cloak] { display: none !important; }
+}

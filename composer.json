@@ -1,0 +1,83 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "lokalkotim/portal-daerah",
+    "type": "project",
+    "description": "Portal UMKM & Pariwisata Daerah Kabupaten Kutai Timur - Professional Laravel Project for Interview",
+    "keywords": ["laravel", "framework", "umkm", "tourism", "portal", "kotim"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.9",
+        "laravel/tinker": "^2.9",
+        "laravel/breeze": "^2.2",
+        "intervention/image-laravel": "^1.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pail": "^1.1",
+        "laravel/pint": "^1.13",
+        "laravel/sail": "^1.31",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.1",
+        "pestphp/pest": "^3.5",
+        "pestphp/pest-plugin-laravel": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "app/Helpers/GeneralHelper.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"is_dir('database/migrations') || mkdir('database/migrations', 0755, true);\"",
+            "@php -r \"is_dir('storage/framework/cache/data') || mkdir('storage/framework/cache/data', 0777, true);\"",
+            "@php -r \"is_dir('storage/framework/sessions') || mkdir('storage/framework/sessions', 0777, true);\"",
+            "@php -r \"is_dir('storage/framework/views') || mkdir('storage/framework/views', 0777, true);\"",
+            "@php -r \"is_dir('storage/logs') || mkdir('storage/logs', 0777, true);\""
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan pail\" \"npm run dev\" \"echo '🚀 Server ready at http://localhost:8000'\" --names=server,logs,vite,echo"
+        ],
+        "lint": "@php vendor/bin/pint",
+        "test": "@php vendor/bin/pest",
+        "test:coverage": "@php vendor/bin/pest --coverage"
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

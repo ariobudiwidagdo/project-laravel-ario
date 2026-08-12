@@ -1,0 +1,23 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "simplified_null_return": true,
+        "declare_strict_types": true,
+        "strict_param": true,
+        "binary_operator_spaces": {
+            "default": "single_space",
+            "operators": {
+                "=>": "align_single_space_min_gap"
+            }
+        },
+        "concat_space": {
+            "spacing": "one"
+        }
+    },
+    "notPath": [
+        "public",
+        "resources",
+        "bootstrap/cache",
+        "storage"
+    ]
+}

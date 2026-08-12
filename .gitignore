@@ -1,0 +1,48 @@
+/node_modules
+/public/hot
+/public/storage
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+.DS_Store
+.pest.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+docker-compose.override.yml
+
+# ============================================================
+# 👇 DUA BARIS INI DENGAN SENGAJA DI-*DISABLE* (PENTING!)
+#    Build asset Tailwind/Vite & composer.lock WAJIB di-push
+#    supaya orang lain clone repo TIDAK PERLU jalankan
+#    `npm run build` / `composer update` duluan (langsung run!)
+# ============================================================
+# /public/build          ← di-allow (TIDAK di-ignore)
+# composer.lock          ← di-allow (TIDAK di-ignore)
+
+# ----- YANG BOLEH DI-IGNORE (TIDAK PERLU di-push) -----
+# Laravel storage framework cache, views, sessions (auto-generated runtime)
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+!storage/logs/.gitkeep
+!storage/framework/cache/.gitkeep
+!storage/framework/sessions/.gitkeep
+!storage/framework/views/.gitkeep
+!storage/app/public/.gitkeep
+!storage/app/.gitkeep
+
+# Database SQLite default: biarkan USER generate sendiri via migrate,
+# TAPI JIKA Anda ingin sertakan sample data, komentari baris di bawah:
+/database/database.sqlite
+
+# Temp files portofolio HTML (bisa di-push juga, ini optional)
+# PORTOFOLIO-NusantaraLocal.html ← biarkan ter-push (bagus untuk portofolio)
+# screenshots/ ← WAJIB TER-PUSH agar README.md tampil gambar preview di Github!

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Portofolio Project — NusantaraLocal (Laravel 11)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ================== DOCUMENT LAYOUT (A4 + Word-feel) ================== */
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1e293b;
+    background: #f8fafc;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: 20mm 18mm 18mm 18mm;
+    background: #ffffff;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(15,23,42,0.02);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page + .page { margin-top: 28px; }
+  .page.cover::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0;
+    height: 320px;
+    background:
+      radial-gradient(circle at 85% -10%, rgba(139, 92, 246, 0.22), transparent 55%),
+      radial-gradient(circle at 10% 40%, rgba(245, 158, 11, 0.22), transparent 55%),
+      linear-gradient(160deg, #ede9fe 0%, #fef3c7 50%, #f8fafc 100%);
+    z-index: 0;
+  }
+  .page.cover > * { position: relative; z-index: 2; }
+
+  /* ================== TYPOGRAPHY ================== */
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 800;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 10px 0;
+    background: linear-gradient(120deg, #7c3aed 0%, #d97706 55%, #0f172a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #0f172a;
+    margin: 0 0 14px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e5e7eb;
+    page-break-after: avoid;
+  }
+  h2 .num {
+    display: inline-block;
+    width: 32px; height: 32px;
+    line-height: 30px;
+    text-align: center;
+    font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6 0%, #f59e0b 100%);
+    border-radius: 8px;
+    margin-right: 10px;
+    vertical-align: middle;
+    font-weight: 700;
+  }
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #334155;
+    margin: 18px 0 8px 0;
+  }
+  h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #1e293b;
+    margin: 12px 0 6px 0;
+  }
+  p { margin: 0 0 10px 0; }
+  strong { color: #0f172a; font-weight: 700; }
+  em { color: #7c3aed; font-style: normal; font-weight: 600; }
+
+  /* ================== COVER HEADER ================== */
+  .cover-meta {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 80px;
+  }
+  .cover-badge {
+    display: inline-flex;
+    align-items: center; gap: 8px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: #6d28d9;
+    backdrop-filter: blur(10px);
+  }
+  .cover-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+  .cover-title-wrap { padding: 160px 0 40px 0; }
+  .cover-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    color: #6d28d9;
+    background: #ede9fe;
+    border-radius: 6px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .cover-subtitle {
+    font-size: 17px; color: #475569; max-width: 680px; margin: 6px 0 0 0; line-height: 1.55;
+  }
+  .cover-brand {
+    display: flex; align-items: center; gap: 10px;
+    margin: 24px 0 0 0;
+  }
+  .logo-box {
+    width: 56px; height: 56px; border-radius: 16px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 45%, #f59e0b 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: #fff;
+    box-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.45);
+  }
+  .logo-text { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 800; color: #0f172a; }
+  .logo-slogan { font-size: 12px; color: #64748b; letter-spacing: 0.02em; }
+
+  .cover-footer {
+    position: absolute; bottom: 22mm; left: 18mm; right: 18mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-top: 20px; border-top: 1px solid #e2e8f0;
+  }
+  .cover-footer .meta-row { font-size: 11.5px; color: #64748b; }
+  .cover-footer .meta-row span { font-weight: 700; color: #334155; }
+
+  /* ================== INFO CHIPS (Github, Demo, Links) ================== */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px 0; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 14px; border-radius: 10px;
+    font-size: 12.5px; font-weight: 600;
+    border: 1px solid;
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+  .chip:hover { transform: translateY(-1px); }
+  .chip .icon { font-size: 15px; line-height: 1; }
+  .chip-github {
+    color: #0f172a;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+  }
+  .chip-demo {
+    color: #6d28d9;
+    background: linear-gradient(180deg, #faf5ff 0%, #ede9fe 100%);
+    border-color: #ddd6fe;
+  }
+  .chip-drive {
+    color: #b45309;
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fde68a;
+  }
+  .chip-local {
+    color: #0e7490;
+    background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+    border-color: #a5f3fc;
+  }
+  .chip-muted {
+    color: #64748b;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    font-style: italic;
+  }
+
+  /* ================== TABLE: TECH STACK ================== */
+  table.tech {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 13px;
+    page-break-inside: avoid;
+  }
+  table.tech th, table.tech td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  table.tech th {
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  table.tech tr td:first-child {
+    font-weight: 700; color: #6d28d9; width: 28%;
+  }
+  table.tech tr td:last-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: #334155;
+  }
+
+  /* ================== FEATURE CARDS ================== */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 10px 0 16px 0;
+  }
+  .feature-card {
+    padding: 14px 14px 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+    page-break-inside: avoid;
+  }
+  .feature-card .feat-head {
+    display: flex; align-items: center; gap: 9px;
+    margin-bottom: 7px;
+  }
+  .feature-card .feat-ico {
+    width: 30px; height: 30px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .feat-ico.umkm    { background: #fef3c7; }
+  .feat-ico.wisata  { background: #cffafe; }
+  .feat-ico.berita  { background: #d1fae5; }
+  .feat-ico.cari    { background: #ede9fe; }
+  .feat-ico.auth    { background: #fee2e2; }
+  .feat-ico.admin   { background: #dbeafe; }
+  .feat-ico.ui      { background: #fce7f3; }
+  .feat-ico.db      { background: #e0e7ff; }
+  .feature-card .feat-title { font-weight: 700; color: #0f172a; font-size: 13.5px; }
+  .feature-card .feat-desc  { font-size: 12.5px; color: #64748b; margin: 0; }
+  .feature-card ul { margin: 7px 0 0 0; padding-left: 18px; }
+  .feature-card ul li { font-size: 12px; color: #475569; margin: 2px 0; }
+
+  /* ================== SCREENSHOT GALLERY ================== */
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 12px 0 16px 0;
+  }
+  .shot-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    page-break-inside: avoid;
+    background: #fafafa;
+  }
+  .shot-window {
+    background: #e2e8f0;
+    padding: 7px 10px;
+    display: flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .shot-window .dots { display: flex; gap: 5px; }
+  .shot-window .dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-r { background: #ef4444; }
+  .dot-y { background: #f59e0b; }
+  .dot-g { background: #10b981; }
+  .shot-window .url {
+    margin-left: 12px;
+    flex: 1;
+    background: #fff;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: #475569;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+  }
+  .shot-img {
+    height: 190px;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.12), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.12), transparent 45%),
+      linear-gradient(160deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    position: relative;
+  }
+  .shot-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 0;
+  }
+  .shot-img .placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .shot-img .placeholder .ic { font-size: 36px; opacity: 0.45; }
+  .shot-img .placeholder .hint {
+    max-width: 82%;
+    padding: 6px 10px;
+    background: rgba(255,255,255,0.85);
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+  .shot-img .placeholder .hint code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #f1f5f9;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+  }
+  .shot-caption {
+    padding: 10px 12px;
+    background: #fff;
+  }
+  .shot-caption .page-label {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #ede9fe;
+    color: #6d28d9;
+    border-radius: 5px;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 7px;
+  }
+  .shot-caption .page-title { font-weight: 700; color: #0f172a; font-size: 13px; }
+  .shot-caption .page-desc { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+
+  /* ================== LIST: HOW TO RUN ================== */
+  .steps {
+    margin: 8px 0 14px 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps > li {
+    position: relative;
+    padding: 10px 10px 10px 48px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #fafafa;
+    page-break-inside: avoid;
+  }
+  .steps > li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    top: 10px; left: 10px;
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .steps > li .step-title { font-weight: 700; font-size: 13.5px; color: #0f172a; margin-bottom: 2px; }
+  .steps > li .step-body { font-size: 12.5px; color: #475569; }
+  code.cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    background: #0f172a;
+    color: #fde68a;
+    padding: 2px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    margin: 2px 0;
+  }
+  code.inline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    background: #f1f5f9;
+    color: #7c3aed;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ================== KEY POINTS / HIGHLIGHTS ================== */
+  .highlights {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin: 10px 0 16px 0;
+  }
+  .hl-box {
+    padding: 14px 12px;
+    border-radius: 12px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 0%, #fafafa 100%);
+    border: 1px solid #e2e8f0;
+  }
+  .hl-box .num-xl {
+    font-family: 'Fraunces', serif;
+    font-size: 32px; font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6 0%, #d97706 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1;
+  }
+  .hl-box .lbl { font-size: 11px; color: #64748b; margin-top: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ================== ARCHITECTURE TREE ================== */
+  .tree {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 16px 18px;
+    border-radius: 10px;
+    line-height: 1.75;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+  .tree .c-cmt { color: #64748b; }
+  .tree .c-pri { color: #a78bfa; font-weight: 600; }
+  .tree .c-sec { color: #fbbf24; }
+  .tree .c-str { color: #6ee7b7; }
+
+  /* ================== PAGE BREAK HELPERS ================== */
+  .break { page-break-before: always; }
+  .section { margin-bottom: 22px; }
+
+  /* ================== PRINT OPTIMIZATION ================== */
+  @media print {
+    body { background: #fff; }
+    .page {
+      margin: 0 auto;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+      width: auto; min-height: auto;
+    }
+    .page.cover::before {
+      background:
+        radial-gradient(circle at 85% -10%, rgba(139, 92, 246, 0.18), transparent 55%),
+        radial-gradient(circle at 10% 40%, rgba(245, 158, 11, 0.18), transparent 55%),
+        linear-gradient(160deg, #ede9fe 0%, #fef3c7 50%, #ffffff 100%);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    h1, h2 .num, .hl-box .num-xl { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .shot-img, table.tech th, code.cmd { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chip, .feature-card, .shot-card, .hl-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================== -->
+<!-- PAGE 1: COVER + PROJECT INFO                                   -->
+<!-- ============================================================== -->
+<div class="page cover">
+
+  <div class="cover-meta">
+    <span class="cover-badge"><span class="dot"></span>Dokumen Portofolio Teknis · Interview</span>
+    <span class="cover-badge" style="color:#b45309;background:rgba(254,243,199,0.75);border-color:rgba(245,158,11,0.25);">Laravel 11 · PHP 8.2</span>
+  </div>
+
+  <div class="cover-title-wrap">
+    <div class="cover-tag">Senior Frontend &amp; Fullstack Engineer · Portofolio Project</div>
+    <h1>NusantaraLocal</h1>
+    <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:#334155;margin:4px 0 8px 0;letter-spacing:-0.01em;">
+      Jelajah Lokal Nusantara — Portal UMKM, Pariwisata &amp; Cerita Lokal
+    </div>
+    <p class="cover-subtitle">
+      Platform direktori lokal serbaguna untuk mempromosikan <strong>UMKM Unggulan</strong>,
+      <strong>Destinasi Wisata</strong>, dan <strong>Artikel Berita Lokal</strong> dari seluruh penjuru Nusantara.
+      Dibuat dengan desain antarmuka <em>modern glassmorphism + asymmetrical bento grid</em>
+      yang menonjol sebagai Senior Frontend, serta arsitektur backend Laravel 11 yang clean dan maintainable.
+    </p>
+
+    <div class="cover-brand">
+      <div class="logo-box">🪶</div>
+      <div>
+        <div class="logo-text">NusaLocal</div>
+        <div class="logo-slogan">Jelajah Lokal, Temukan Cerita Nyata</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Links Chip Row -->
+  <h3 style="margin:0 0 4px 0;font-size:13px;color:#64748b;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">📎 Project Links</h3>
+  <div class="chip-row">
+    <a class="chip chip-github" href="https://github.com/USERNAME/nusantaralocal" target="_blank" rel="noopener">
+      <span class="icon">🐙</span>
+      <span>github.com/USERNAME/nusantaralocal</span>
+    </a>
+    <a class="chip chip-demo" href="https://demo.nusantaralocal.example.com" target="_blank" rel="noopener">
+      <span class="icon">🚀</span>
+      <span>Demo Online (Production)</span>
+    </a>
+    <a class="chip chip-local" href="http://localhost:8000" target="_blank" rel="noopener">
+      <span class="icon">💻</span>
+      <span>Local Dev — http://localhost:8000</span>
+    </a>
+    <a class="chip chip-drive" href="https://drive.google.com/drive/folders/ID_FOLDER_ANDA" target="_blank" rel="noopener">
+      <span class="icon">📁</span>
+      <span>Dokumen &amp; Screenshot (GDrive)</span>
+    </a>
+    <span class="chip chip-muted">
+      <span class="icon">⚠️</span>
+      <span>* Ganti USERNAME / Demo URL / Folder ID sesuai data Anda</span>
+    </span>
+  </div>
+
+  <!-- Highlights -->
+  <div class="highlights">
+    <div class="hl-box"><div class="num-xl">43+</div><div class="lbl">Blade Components</div></div>
+    <div class="hl-box"><div class="num-xl">3</div><div class="lbl">Core Modules (UMKM · Wisata · Berita)</div></div>
+    <div class="hl-box"><div class="num-xl">3</div><div class="lbl">User Roles (Admin · Editor · User)</div></div>
+  </div>
+
+  <div class="cover-footer">
+    <div>
+      <div class="meta-row"><span>Nama Project:</span> NusantaraLocal</div>
+      <div class="meta-row"><span>Framework Backend:</span> Laravel 11 · PHP 8.2+</div>
+      <div class="meta-row"><span>Frontend Stack:</span> Tailwind CSS 3 · Vite · Alpine.js 3</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="meta-row"><span>Tanggal Dokumen:</span> 12 Agustus 2026</div>
+      <div class="meta-row"><span>Versi Aplikasi:</span> 1.0.0</div>
+      <div class="meta-row"><span>Dibuat Untuk:</span> Keperluan Interview · Portfolio</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================== -->
+<!-- PAGE 2: OVERVIEW + TECH STACK + FITUR                           -->
+<!-- ============================================================== -->
+<div class="page">
+
+  <!-- BAB 1 -->
+  <div class="section">
+    <h2><span class="num">1</span>Gambaran Umum Project</h2>
+
+    <p>
+      <strong>NusantaraLocal</strong> adalah <em>web portal direktori lokal</em> yang mengkategorikan
+      konten lokal dalam <strong>tiga modul utama</strong>: UMKM Unggulan, Destinasi Pariwisata, dan
+      Artikel/Berita Lokal — konsep domain <em>mirip</em> dengan situs seperti lokalkotim.id,
+      namun dengan <strong>identitas visual, warna brand, layout, dan pola interaksi yang
+      100% didesain ulang agar TIDAK SAMA PERSIS</strong>.
+    </p>
+    <p>
+      Aplikasi ini dirancang khusus sebagai <em>portfolio piece</em> untuk posisi
+      <strong>Senior Frontend Engineer &amp; Fullstack Engineer</strong>. Oleh karena itu,
+      sisi <em>frontend mendapat perhatian ekstra</em> (glassmorphism, asymmetrical layout,
+      gradient mesh, blob decoration, typography 3-family system), sementara sisi backend
+      Laravel menerapkan pola best-practice: <code class="inline">Form Request Validation</code>,
+      <code class="inline">Eloquent Relationships</code>, <code class="inline">Policy Authorization</code>,
+      <code class="inline">Service Container</code>, dan <code class="inline">Seeders &amp; Factories</code>.
+    </p>
+
+    <h3>🎯 Tujuan &amp; Manfaat Aplikasi</h3>
+    <ul>
+      <li>Meningkatkan visibilitas <strong>UMKM lokal</strong> (kuliner, kerajinan, fashion, jasa) ke audiens yang lebih luas.</li>
+      <li>Mendokumentasikan dan mempromosikan <strong>destinasi wisata</strong> daerah beserta informasi lokasi, harga, dan rating.</li>
+      <li>Menjadi <strong>portal berita/artikel lokal</strong> yang dikelola oleh Editor dan Admin daerah.</li>
+      <li>Menyediakan <strong>pencarian global lintas modul</strong> (UMKM + Wisata + Artikel) dengan pengalaman yang cepat dan intuitif.</li>
+      <li>Menyediakan <em>Admin Panel</em> terpisah untuk mengelola seluruh konten (CRUD + verifikasi + role permission).</li>
+    </ul>
+  </div>
+
+  <!-- BAB 2 -->
+  <div class="section">
+    <h2><span class="num">2</span>Tech Stack &amp; Spesifikasi</h2>
+
+    <table class="tech">
+      <thead>
+        <tr><th>Layer</th><th>Teknologi yang Digunakan</th><th>Versi / Package</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Backend Framework</td><td>Laravel (PHP)</td><td>laravel/framework: ^11.0</td></tr>
+        <tr><td>PHP Runtime</td><td>PHP CLI + FPM</td><td>^8.2</td></tr>
+        <tr><td>Database (Default)</td><td>SQLite (file-based) — mudah dibawa &amp; dijalankan</td><td>pdo_sqlite</td></tr>
+        <tr><td>Alternatif DB</td><td>Migration compatible — MySQL / PostgreSQL</td><td>config/database.php</td></tr>
+        <tr><td>Frontend Build</td><td>Vite + ESM bundling (Laravel Breeze scaffold)</td><td>vite: ^5.0</td></tr>
+        <tr><td>CSS Framework</td><td>Tailwind CSS 3 dengan custom design-tokens</td><td>tailwindcss: ^3.4</td></tr>
+        <tr><td>Interactivity</td><td>Alpine.js 3 untuk reactive state sidebar/modal</td><td>alpinejs: ^3.13</td></tr>
+        <tr><td>Typography System</td><td>Google Fonts · Fraunces (Serif) · Plus Jakarta Sans (Body) · JetBrains Mono (Mono)</td><td>3 font-family</td></tr>
+        <tr><td>Auth Scaffold</td><td>Laravel Breeze — login, register, forgot, reset, email verify, profile</td><td>laravel/breeze: ^2.0</td></tr>
+        <tr><td>Auth OAuth (Optional)</td><td>UI OAuth buttons — integrasi Socialite siap tambah</td><td>laravel/socialite siap</td></tr>
+        <tr><td>Authorization</td><td>Role-based: <code>admin</code> · <code>editor</code> · <code>user</code> via Policy</td><td>app/Policies/*</td></tr>
+        <tr><td>File Storage</td><td>Public disk untuk upload gambar (avatar, cover, galeri)</td><td>storage:link</td></tr>
+        <tr><td>Pagination</td><td>Tailwind-styled LengthAwarePaginator untuk listing</td><td>vendor/pagination</td></tr>
+        <tr><td>Environment</td><td>Docker + Composer image (port 8000 bind-mount) — atau Artisan Serve</td><td>docker ps → kotim</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- BAB 3 (partial, lanjut page 3) -->
+  <div class="section" style="margin-bottom:0;">
+    <h2><span class="num">3</span>Modul &amp; Daftar Fitur</h2>
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico umkm">🏪</span><div class="feat-title">Modul UMKM Unggulan</div></div>
+        <p class="feat-desc">Direktori lengkap UMKM kategori kuliner, kerajinan, fashion, jasa, dan lainnya.</p>
+        <ul>
+          <li>Listing UMKM dengan filter kategori &amp; pagination</li>
+          <li>Halaman detail: profil owner, kontak, alamat, jam buka</li>
+          <li>Cover image + galeri foto produk</li>
+          <li>Status approval (Draft / Aktif) + verifikasi oleh Admin</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico wisata">🌋</span><div class="feat-title">Modul Pariwisata</div></div>
+        <p class="feat-desc">Katalog destinasi wisata dari berbagai daerah di Nusantara.</p>
+        <ul>
+          <li>Kategori wisata: Alam · Budaya · Kuliner · Religi · Buatan</li>
+          <li>Info lokasi (Kabupaten/Kecamatan), HTM, jam operasional</li>
+          <li>Rating dan popularitas views counter</li>
+          <li>Highlight "Destinasi Pilihan" di halaman home</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico berita">📰</span><div class="feat-title">Modul Artikel &amp; Berita</div></div>
+        <p class="feat-desc">Portal konten artikel lokal, cerita rakyat, dan berita daerah.</p>
+        <ul>
+          <li>Kategori artikel: Budaya · Kuliner · Wisata · Event · Umum</li>
+          <li>Author / Editor attribution, publish date, read-time</li>
+          <li>Featured hero article di halaman Berita</li>
+          <li>Slug URL SEO-friendly (auto-generated unique)</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico cari">🔍</span><div class="feat-title">Pencarian Global Lintas Modul</div></div>
+        <p class="feat-desc"><code class="inline">/cari</code> — satu kolom pencarian untuk UMKM, Wisata, dan Artikel sekaligus.</p>
+        <ul>
+          <li>Hasil gabungan dikelompokkan per tipe konten</li>
+          <li>Fulltext-like search (nama, deskripsi, alamat, kategori)</li>
+          <li>Menggunakan LengthAwarePaginator manual Collection</li>
+          <li>UI grouped result — mudah dibedakan tipe item</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================== -->
+<!-- PAGE 3: FITUR (lanjut) + ARSITEKTUR + CARA RUN                  -->
+<!-- ============================================================== -->
+<div class="page">
+
+  <div class="section" style="padding-top:4px;">
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico auth">🔐</span><div class="feat-title">Authentication &amp; User</div></div>
+        <p class="feat-desc">Sistem user lengkap berbasis Laravel Breeze.</p>
+        <ul>
+          <li>Register &amp; Login (email + password)</li>
+          <li>Lupa Password · Reset Password · Email Verification</li>
+          <li>Profile Edit (nama, email, telp, bio, upload avatar)</li>
+          <li>Ubah password mandiri dari halaman profile</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico admin">⚙️</span><div class="feat-title">Admin Panel &amp; RBAC</div></div>
+        <p class="feat-desc">Panel dashboard terpisah untuk mengelola seluruh konten &amp; user.</p>
+        <ul>
+          <li>Role: <strong>Admin</strong> (full akses) · <strong>Editor</strong> (konten only) · <strong>User</strong> (biasa)</li>
+          <li>Dashboard: 4 stat cards + recent UMKM + top articles + status overview bar</li>
+          <li>CRUD UMKM, CRUD Artikel, CRUD Pariwisata, Kelola Kategori</li>
+          <li>Verifikasi status UMKM (Draft → Active / Rejected)</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico ui">🎨</span><div class="feat-title">UI Design System Senior-Level</div></div>
+        <p class="feat-desc">TIDAK menggunakan UI default Laravel Breeze — 100% custom rebrand.</p>
+        <ul>
+          <li><em>Glassmorphism navbars &amp; cards</em> (backdrop-blur + ring border)</li>
+          <li><em>Asymmetrical Bento Grid Hero</em> (tidak simetris standard)</li>
+          <li>Blob mesh gradient decorations, rounded-xl cards, layered shadows</li>
+          <li>Palette Lavender (#8b5cf6) · Amber Gold (#f59e0b) · Slate Ink · Cream — bukan oranye/merah primary default</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-head"><span class="feat-ico db">💾</span><div class="feat-title">Database &amp; Eloquent</div></div>
+        <p class="feat-desc">Migrations + Factories + Seeders siap pakai.</p>
+        <ul>
+          <li>Default SQLite zero-config → mudah demo di mesin mana pun</li>
+          <li>Migratable ke MySQL/PostgreSQL hanya ganti <code class="inline">DB_CONNECTION</code></li>
+          <li>Seeder: User admin, kategori UMKM/Wisata/Artikel, sample data dummy</li>
+          <li>Eloquent Relation: User → UMKM, Category → UMKM, dll (Eager Loading)</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BAB 4: ARSITEKTUR -->
+  <div class="section">
+    <h2><span class="num">4</span>Struktur Arsitektur Kode</h2>
+
+    <p style="font-size:13px;color:#475569;">
+      Struktur folder mengikuti <em>default Laravel convention</em> dengan pengelompokan tambahan di
+      <code class="inline">app/Http/Controllers/Public</code> (untuk halaman publik) dan
+      <code class="inline">app/Http/Controllers/Admin</code> (untuk admin panel).
+    </p>
+
+    <div class="tree">
+<span class="c-cmt">// ======  ROOT  ======</span>
+project-laravel-ario/
+├── <span class="c-pri">app/</span>
+│   ├── <span class="c-sec">Helpers/</span>GeneralHelper.php           <span class="c-cmt">// format_number_id, dll (robust typed)</span>
+│   ├── <span class="c-sec">Http/Controllers/</span>
+│   │   ├── Public/  UmkmController · TourismController · ArticleController · SearchController
+│   │   └── Admin/   DashboardController · UmkmCrud · ArticleCrud · CategoryAdmin
+│   ├── Models/        User · Umkm · Tourism · Article · Category
+│   └── Policies/      UmkmPolicy · ArticlePolicy · TourismPolicy
+├── <span class="c-pri">config/</span>                                 <span class="c-cmt">// auth, database, services</span>
+├── <span class="c-pri">database/</span>
+│   ├── migrations/    (semua tabel utama + indexes)
+│   ├── factories/     (dummy data Faker)
+│   └── seeders/       DatabaseSeeder + RoleSeeder + CategorySeeder
+├── <span class="c-pri">public/</span>build/                       <span class="c-cmt">// vite manifest + CSS/JS bundle</span>
+├── <span class="c-pri">resources/views/</span>
+│   ├── public/        <span class="c-str">home · umkm/{index,show} · tourism/{index,show} · articles/{index,show} · search</span>
+│   ├── admin/         <span class="c-str">dashboard · umkm · articles · categories · CRUD forms</span>
+│   ├── auth/          <span class="c-str">login · register · forgot-password · reset-password · verify-email</span>
+│   ├── components/    <span class="c-str">app-layout · guest-layout · input · file-input · card · badge</span>
+│   ├── dashboard/     <span class="c-str">index (panel user dashboard)</span>
+│   ├── partials/      <span class="c-str">navigation · sidebar · user-dropdown · footer · flash</span>
+│   └── profile/       <span class="c-str">edit.blade.php</span>
+├── <span class="c-pri">routes/</span>web.php                     <span class="c-cmt">// Routes: /umkm, /pariwisata, /berita, /cari, /login, /admin</span>
+└── <span class="c-pri">storage/</span>logs/ · framework/ · app/public/
+    </div>
+  </div>
+
+  <!-- BAB 5: CARA MENJALANKAN -->
+  <div class="section" style="margin-bottom:0;">
+    <h2><span class="num">5</span>Cara Menjalankan (Local Development)</h2>
+    <ol class="steps">
+      <li>
+        <div class="step-title">Clone Repo &amp; Install Dependencies</div>
+        <div class="step-body">
+          <code class="cmd">git clone git@github.com:USERNAME/nusantaralocal.git</code><br>
+          <code class="cmd">cd nusantaralocal && composer install</code><br>
+          <code class="cmd">npm install && npm run build</code>
+        </div>
+      </li>
+      <li>
+        <div class="step-title">Setup Environment &amp; Database</div>
+        <div class="step-body">
+          Copy <code class="inline">.env.example</code> → <code class="inline">.env</code>, lalu jalankan:<br>
+          <code class="cmd">php artisan key:generate</code><br>
+          <code class="cmd">php artisan migrate --seed</code> <em style="color:#94a3b8;">(migrations + seed data admin &amp; sample)</em><br>
+          <code class="cmd">php artisan storage:link</code>
+        </div>
+      </li>
+      <li>
+        <div class="step-title">Jalankan Server (2 Cara)</div>
+        <div class="step-body">
+          <strong>A) Artisan Serve (cepat, recommended):</strong><br>
+          <code class="cmd">php artisan serve --host=0.0.0.0 --port=8000</code><br>
+          <strong>B) Docker (consistent environment):</strong><br>
+          <code class="cmd">docker run --rm -p 8000:8000 -v $(pwd):/app composer:2.7 bash -lc "cd /app && php artisan serve --host=0.0.0.0 --port=8000"</code>
+        </div>
+      </li>
+      <li>
+        <div class="step-title">Akses di Browser</div>
+        <div class="step-body">
+          Home → <code class="inline">http://localhost:8000</code> &nbsp;·&nbsp; Admin → <code class="inline">/admin/dashboard</code><br>
+          <em>Login Admin default (dari Seeder):</em> email <code class="inline">admin@nusantaralocal.test</code> · password <code class="inline">password123</code>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+</div>
+
+<!-- ============================================================== -->
+<!-- PAGE 4: SCREENSHOT GALLERY + PENUTUP                             -->
+<!-- ============================================================== -->
+<div class="page">
+
+  <div class="section">
+    <h2><span class="num">6</span>Screenshot Aplikasi (Gallery)</h2>
+    <p style="font-size:13px;color:#475569;">
+      Berikut adalah daftar halaman utama yang wajib di-screenshot sebagai lampiran portofolio.
+      <strong>Cara:</strong> Buka setiap URL di bawah → screenshot full-page (Chrome DevTools &gt;
+      <em>Capture full size screenshot</em>) → simpan PNG ke folder, lalu buka file HTML ini lagi dan
+      <em>replace placeholder dengan image tag</em> (cari tulisan <code class="inline">&lt;!-- GANTI --&gt;</code>).
+      Atau <strong>lebih mudah</strong>: setelah PDF-kan dokumen ini, tempelkan screenshot-screenshot
+      di Google Slides/Docs versi Anda.
+    </p>
+
+    <div class="shot-grid">
+
+      <!-- SHOT 1: HOME -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">localhost:8000 / · Home</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI: jika screenshot sudah ada, pakai:  <img src="screenshots/01-home-full.png" alt="Home">  -->
+          <div class="placeholder">
+            <div class="ic">🏡</div>
+            <div class="hint">
+              <strong>Halaman Utama / Home</strong><br>
+              SAVE AS: <code>screenshots/01-home.png</code><br>
+              Bento Hero + Stat Cards Glassmorphism + Section UMKM/Wisata/Berita
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 1</span>
+          <span class="page-title">Beranda — Jelajah Lokal</span>
+          <div class="page-desc">Hero asymmetrical, 4 bento stats card, section UMKM Unggulan, Wisata Pilihan, Artikel Terbaru</div>
+        </div>
+      </div>
+
+      <!-- SHOT 2: UMKM LISTING -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">localhost:8000/umkm · UMKM Listing</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI:  <img src="screenshots/02-umkm-index.png" alt="UMKM Listing">  -->
+          <div class="placeholder">
+            <div class="ic">🏪</div>
+            <div class="hint">
+              <strong>Direktori UMKM Unggulan</strong><br>
+              SAVE AS: <code>screenshots/02-umkm-index.png</code><br>
+              Filter kategori sidebar + card grid 3 kolom Jade/Gold
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 2</span>
+          <span class="page-title">UMKM · Direktori Unggulan</span>
+          <div class="page-desc">Filter kategori, pencarian lokal, pagination, preview thumbnail cover tiap UMKM</div>
+        </div>
+      </div>
+
+      <!-- SHOT 3: PARIWISATA LISTING -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">localhost:8000/pariwisata · Destinasi</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI:  <img src="screenshots/03-tourism-index.png" alt="Pariwisata">  -->
+          <div class="placeholder">
+            <div class="ic">🌋</div>
+            <div class="hint">
+              <strong>Destinasi Pariwisata</strong><br>
+              SAVE AS: <code>screenshots/03-pariwisata.png</code><br>
+              Cards Sky/Cyan gradient dengan rating &amp; lokasi
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 3</span>
+          <span class="page-title">Pariwisata · Jelajah Destinasi</span>
+          <div class="page-desc">Kategori wisata · featured card pertama besar · grid kompak 2 kolom untuk sisanya</div>
+        </div>
+      </div>
+
+      <!-- SHOT 4: BERITA LISTING -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">localhost:8000/berita · Artikel</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI:  <img src="screenshots/04-articles-index.png" alt="Berita">  -->
+          <div class="placeholder">
+            <div class="ic">📰</div>
+            <div class="hint">
+              <strong>Portal Berita &amp; Artikel Lokal</strong><br>
+              SAVE AS: <code>screenshots/04-berita.png</code><br>
+              Featured article hero + list row compact
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 4</span>
+          <span class="page-title">Berita · Artikel &amp; Cerita</span>
+          <div class="page-desc">Hero featured, excerpt, author + tanggal publish, badge kategori Emerald/Jade</div>
+        </div>
+      </div>
+
+      <!-- SHOT 5: LOGIN -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">localhost:8000/login · Auth</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI:  <img src="screenshots/05-login.png" alt="Login">  -->
+          <div class="placeholder">
+            <div class="ic">🔐</div>
+            <div class="hint">
+              <strong>Halaman Login (Glassmorphism)</strong><br>
+              SAVE AS: <code>screenshots/05-login.png</code><br>
+              Split layout + OAuth buttons + Blob decoration
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 5</span>
+          <span class="page-title">Login — Ayo Lanjut Petualangan</span>
+          <div class="page-desc">Glass card form, tombol OAuth Google/Apple/Github, Lavender decorative blob</div>
+        </div>
+      </div>
+
+      <!-- SHOT 6: ADMIN DASHBOARD -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">localhost:8000/admin/dashboard · Admin Panel</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI:  <img src="screenshots/06-admin-dashboard.png" alt="Admin">  -->
+          <div class="placeholder">
+            <div class="ic">⚙️</div>
+            <div class="hint">
+              <strong>Admin Dashboard</strong><br>
+              SAVE AS: <code>screenshots/06-admin-dashboard.png</code><br>
+              4 gradient stats + recent UMKM + top articles + progress bars
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 6</span>
+          <span class="page-title">Admin Panel · Dashboard</span>
+          <div class="page-desc">Sidebar toggle + 4 stat cards (Violet/Gold/Jade/Sky) + recent activity table + progress overview</div>
+        </div>
+      </div>
+
+      <!-- SHOT 7: DETAIL UMKM -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">/umkm/{slug} · Detail</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI:  <img src="screenshots/07-umkm-detail.png" alt="Detail UMKM">  -->
+          <div class="placeholder">
+            <div class="ic">📋</div>
+            <div class="hint">
+              <strong>Detail UMKM (contoh: Bakso Pak RT)</strong><br>
+              SAVE AS: <code>screenshots/07-umkm-detail.png</code><br>
+              Cover besar + info kontak + galeri
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 7</span>
+          <span class="page-title">Detail UMKM · Full Profile</span>
+          <div class="page-desc">Cover image, kategori, kontak owner, alamat lengkap, jam buka, galeri foto, tombol WhatsApp</div>
+        </div>
+      </div>
+
+      <!-- SHOT 8: DETAIL ARTIKEL -->
+      <div class="shot-card">
+        <div class="shot-window">
+          <div class="dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+          <div class="url">/berita/{slug} · Article Detail</div>
+        </div>
+        <div class="shot-img">
+          <!-- GANTI:  <img src="screenshots/08-article-detail.png" alt="Article Detail">  -->
+          <div class="placeholder">
+            <div class="ic">📖</div>
+            <div class="hint">
+              <strong>Halaman Baca Artikel</strong><br>
+              SAVE AS: <code>screenshots/08-article-detail.png</code><br>
+              Typography Fraunces Serif + featured cover
+            </div>
+          </div>
+        </div>
+        <div class="shot-caption">
+          <span class="page-label">Page 8</span>
+          <span class="page-title">Detail Artikel · Baca Cerita</span>
+          <div class="page-desc">Article reading typography, author card, related posts, breadcrumbs, view count</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PETUNJUK PEMBUATAN PDF + GDRIVE -->
+  <div class="section">
+    <h2><span class="num">7</span>Cara Export PDF &amp; Upload Google Drive</h2>
+
+    <ol class="steps">
+      <li>
+        <div class="step-title">Lengkapi placeholder Github &amp; Demo URL</div>
+        <div class="step-body">
+          Buka file ini dengan editor → cari <code class="inline">USERNAME/nusantaralocal</code>,
+          <code class="inline">demo.nusantaralocal.example.com</code>,
+          <code class="inline">ID_FOLDER_ANDA</code>, lalu ganti dengan data Anda yang sebenarnya.
+        </div>
+      </li>
+      <li>
+        <div class="step-title">(Opsional) Masukkan gambar screenshot ke dalam HTML</div>
+        <div class="step-body">
+          Letakkan 8 screenshot di folder <code class="inline">screenshots/</code> (sejajar dengan file HTML ini),
+          lalu edit setiap tag comment <code class="inline">&lt;!-- GANTI: --&gt;</code> di dalam
+          <code class="inline">.shot-img</code> → gunakan <code class="inline">&lt;img src="..."&gt;</code>.
+        </div>
+      </li>
+      <li>
+        <div class="step-title">Export ke PDF dari Browser (Recommended)</div>
+        <div class="step-body">
+          Buka file HTML ini di <strong>Google Chrome / Brave / Edge</strong> (Chromium engine) →
+          tekan <code class="inline">Ctrl + P</code> atau <code class="inline">Cmd + P</code> →
+          pilih <strong>Destination = "Save as PDF"</strong> →
+          Layout: <strong>Portrait</strong> → Paper size: <strong>A4</strong> →
+          <em>Options:</em> ✔ <em>"Background graphics"</em> WAJIB DICEKLIS (supaya warna gradient, cover blob, dan badge warna ikut tersimpan).
+          → Save sebagai <code>NusantaraLocal-Portofolio-Project.pdf</code>
+        </div>
+      </li>
+      <li>
+        <div class="step-title">Upload ke Google Drive &amp; Set Sharing</div>
+        <div class="step-body">
+          Upload file PDF + folder screenshots ke <code class="inline">Google Drive &gt; Folder Portofolio</code> →
+          Klik kanan PDF → <strong>Share</strong> → <strong>"General access"</strong> → pilih opsi
+          <strong>"Siapa saja yang memiliki link dapat melihat"</strong> (Anyone with the link → Viewer) →
+          Copy link → siap untuk dikirim ke HR / interviewer.
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- PENUTUP -->
+  <div style="margin-top:22px; padding:18px 20px; border-radius:14px; background:linear-gradient(135deg, #ede9fe 0%, #fef3c7 100%); border:1px solid #ddd6fe;">
+    <div style="font-family:'Fraunces',serif; font-weight:700; font-size:17px; color:#0f172a; margin-bottom:4px;">
+      🪶 — <em style="color:#6d28d9;">Terima Kasih</em> —
+    </div>
+    <div style="font-size:13px; color:#334155; line-height:1.65;">
+      <strong>NusantaraLocal</strong> menunjukkan kemampuan end-to-end: dari <em>design system frontend senior-level</em>
+      (glassmorphism, bento grid, 3-font typography, brand identity custom),
+      sampai ke <em>backend Laravel best practices</em> (Request validation, Policies, Role-based access,
+      Migration + Seeder, Eloquent relationships).
+      Cocok dijadikan portfolio andalan untuk interview posisi <strong>Senior Frontend Engineer</strong> dan
+      <strong>Fullstack Engineer</strong>. Semoga beruntung! 🚀
+    </div>
+    <div style="margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#6d28d9;">
+      #Laravel11 · #TailwindCSS · #SeniorFrontend · #Glassmorphism · #BentoGrid · #Portfolio
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

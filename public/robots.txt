@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /api/auth
+Disallow: /password-reset
+
+Sitemap: https://lokalkotim.id/sitemap.xml
